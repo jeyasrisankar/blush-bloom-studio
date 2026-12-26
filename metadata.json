@@ -1,0 +1,6 @@
+{
+  "name": "Blush & Bloom Studio",
+  "description": "Where Beauty Blossoms. A luxury feminine beauty boutique offering bespoke hair styling, bridal makeup, botanical facials, nail artistry, spa rituals, and brow & lash treatments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

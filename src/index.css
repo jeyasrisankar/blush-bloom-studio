@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Brand Palette from Stitch Design */
+  --color-warm-ivory: #f9f5f0;
+  --color-blush-pink: #f2dde1;
+  --color-dusty-rose: #c58d98;
+  --color-champagne-gold: #d6b779;
+  --color-deep-warm-brown: #51413f;
+  --color-gold-tint: #ffefd4;
+  --color-rose-tint: #ffecee;
+  --color-rose-deep: #663a44;
+  --color-rose-ink: #331019;
+  --color-surface-high: #f5ddda;
+  --color-surface-muted: #6c5a58;
+  --color-outline-soft: #d8c1be;
+  --color-outline-mid: #867370;
+  --color-error-rose: #ba1a1a;
+
+  /* Typography */
+  --font-headline: "Playfair", Georgia, "Times New Roman", serif;
+  --font-display: "Playfair", Georgia, "Times New Roman", serif;
+  --font-body: "Poppins", system-ui, -apple-system, sans-serif;
+
+  /* Radii matching Stitch Design */
+  --radius-card: 16px;
+  --radius-panel: 24px;
+
+  /* Motion */
+  --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: #f9f5f0;
+    color: #51413f;
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-headline);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #d6b779;
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Smooth fade-up utility strictly compositor-only */
+@keyframes atelierFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-atelier-in {
+  animation: atelierFadeIn 280ms var(--ease-atelier) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-atelier-in {
+    animation: none;
+  }
+}
